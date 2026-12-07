@@ -1,41 +1,49 @@
+abstract class Attendance {
 
-class Device {
-    String powerSource = "x";
+    abstract double calculateWorkingHours();
 
-    void turnOn() {
-        System.out.println("Device Powered on");
+    void displayAttendance() {
+        System.out.println("Working Hours: " +calculateWorkingHours());
     }
 }
 
-class Mobile extends Device {
-    double screenSize = 44.67;
+class OfficeAttendance extends Attendance {
+    double loginTime, logoutTime;
 
-    void makecall() {
-        System.out.println(screenSize);
+    OfficeAttendance(double login, double logout) {
+        loginTime = login;
+        logoutTime = logout;
+    }
+
+    @Override
+    double calculateWorkingHours() {
+        return logoutTime - loginTime;
     }
 }
 
-class Android extends Mobile {
-    void openPlayStore() {
-        turnOn();
-        makecall();
-    }
-}
+class RemoteAttendance extends Attendance {
+    double morningHours, eveningHours;
 
-class Iphone extends Mobile {
-    void openAppStore() {
-        turnOn();
-        makecall();
+    RemoteAttendance(double morning, double evening) {
+        morningHours = morning;
+        eveningHours = evening;
+    }
+
+    @Override
+    double calculateWorkingHours() {
+        return morningHours + eveningHours;
     }
 }
 
 public class Main3 {
     public static void main(String[] args) {
+        Attendance a1 = new OfficeAttendance(9, 17);
+        Attendance a2 = new RemoteAttendance(4, 3);
 
-        Android a = new Android();
-        a.openPlayStore();
+        System.out.println("Office Attendance:");
+        a1.displayAttendance();
 
-        Iphone i = new Iphone();
-        i.openAppStore();
+        System.out.println("Remote Attendance:");
+        a2.displayAttendance();
     }
 }
