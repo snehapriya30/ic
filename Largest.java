@@ -1,26 +1,13 @@
-import java.util.Scanner;
-
-class Largest {
+public class Largest {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter three numbers: ");
-        int a = sc.nextInt();
-        int b = sc.nextInt();
-        int c = sc.nextInt();
-
-        if (a > b) {
-            if (a > c) {
-                System.out.println(a + " is largest");
-            } else {
-                System.out.println(c + " is largest");
-            }
-        } else {
-            if (b > c) {
-                System.out.println(b + " is largest");
-            } else {
-                System.out.println(c + " is largest");
+        int[] arr={10,20,406,06,40};
+        int largest=arr[0];
+        for(int i=1;i<arr.length;i++){
+            if (arr[i]>largest) {
+                largest=arr[i];
             }
         }
-    }
+            System.out.println("largest:"+largest);
+        }
+    
 }
